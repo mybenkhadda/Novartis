@@ -19,7 +19,14 @@ md('''
 
 We compare fixed, prespecified feature views on identical folds using (1) penalized Cox for a compact survival model and (2) a conservative survival forest for nonlinear effects. We never use `USUBJID`, post-Day-99 measurements, `PROGRESS`, or `PROGRESSDAY` as predictors. All preprocessing is fit on training patients inside each fold. Results describe predictive association, not treatment effects.
 
-**Dependencies:** `lifelines` and `scikit-survival` must be available. In an interactive Kaggle/Colab runtime with internet enabled, run `%pip install lifelines scikit-survival` in a setup cell before Run All. The repository also provides `requirements-m02.txt`. A final competition scoring notebook runs without internet, so package any nonstandard dependencies as an attached input or use installed alternatives there; M02 is for research and does not submit.
+**Dependencies:** Install `requirements-m02.txt` before running this notebook. On Kaggle/Colab Python 3.13, `scikit-survival 0.28.x` requires `scikit-learn 1.9.x`. Installing or upgrading scikit-learn inside a running kernel can leave old and new modules loaded together (for example, `check_rich_support` cannot be imported). With internet enabled, run the following in a separate setup cell, **restart the notebook session/kernel**, then run all cells from the top:
+
+```python
+%pip install --no-cache-dir --force-reinstall --no-deps 'scikit-learn>=1.9,<1.10'
+%pip install --no-cache-dir --upgrade 'scikit-survival>=0.28,<0.29' 'lifelines>=0.30'
+```
+
+The reinstall command is needed only when scikit-learn is already broken. An offline competition scoring notebook needs all dependencies packaged in advance; this research notebook does not submit.
 ''')
 
 code(''.join(m01['cells'][1]['source']))
@@ -113,8 +120,19 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from lifelines import CoxPHFitter
-from sksurv.ensemble import RandomSurvivalForest
-from sksurv.util import Surv
+try:
+    from sklearn.pipeline import Pipeline  # exercises the same import that failed in Kaggle
+    from sksurv.ensemble import RandomSurvivalForest
+    from sksurv.util import Surv
+except ImportError as exc:
+    raise RuntimeError(
+        'scikit-learn/scikit-survival imports are inconsistent. In an internet-enabled '
+        'setup cell run: %pip install --no-cache-dir --force-reinstall --no-deps '
+        "'scikit-learn>=1.9,<1.10' ; then %pip install --no-cache-dir --upgrade "
+        "'scikit-survival>=0.28,<0.29' 'lifelines>=0.30'. "
+        'Restart the kernel/session and rerun this notebook from the first cell. '
+        'See the dependency section above.'
+    ) from exc
 
 def harrell_c(t,e,r):
     t=np.asarray(t,float); e=np.asarray(e,bool); r=np.asarray(r,float)
