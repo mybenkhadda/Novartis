@@ -44,7 +44,8 @@ scripts/smoke_eda.py                            # synthetic-schema notebook exec
 | M02: validated feature factory | Fold-safe feature selection, availability stress tests, reproducible patient-level feature matrix. |
 | M03: advanced survival EDA | Censoring audit, longitudinal transitions, fold-safe signal screens, missingness, interactions, redundancy and repeated Coxnet feature panels. |
 | M04: compact survival architecture | Hypothesis-led feature panels, Coxnet, boosted Cox/AFT, survival forest, rank blends, transport stress and failure slices. |
-| M05: transport and submission | Locked confirmation, final Kaggle code notebook, interpretation and valid `submission.csv`. |
+| M05: locked confirmation | New-seed recency/ECOG confirmation, fixed Cox/AFT blends, missingness-aware fallback heads, bootstrap uncertainty and transport stress. |
+| M06: transport and submission | Freeze the M05 decision, retrain on all registry labels, apply train/test alignment checks and create a valid `submission.csv`. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -63,3 +64,7 @@ Open [`notebooks/NOVARTIS_M03_ADVANCED_SURVIVAL_EDA_MASTER.ipynb`](notebooks/NOV
 ## M04 compact survival architecture
 
 Open [`notebooks/NOVARTIS_M04_COMPACT_SURVIVAL_ARCHITECTURE_MASTER.ipynb`](notebooks/NOVARTIS_M04_COMPACT_SURVIVAL_ARCHITECTURE_MASTER.ipynb). M04 converts the M03 findings into a controlled model laboratory. It compares raw and nonlinear prior-recency blocks, compact ECOG state and time-aware transition features, SYSBP, QoL, ECG and fixed interactions. It then compares Coxnet, shallow XGBoost Cox/AFT and a conservative survival forest on the selected panel, evaluates leave-one-repeat-out rank blending, plots OOF risk separation, summarizes feature stability, masks whole feature blocks, reports failure slices and prints an automatic evidence ledger. It uses only registry labels and does not claim a trial score.
+
+## M05 locked confirmatory ensemble
+
+Open [`notebooks/NOVARTIS_M05_LOCKED_CONFIRMATORY_ENSEMBLE_MASTER.ipynb`](notebooks/NOVARTIS_M05_LOCKED_CONFIRMATORY_ENSEMBLE_MASTER.ipynb). M05 retests the strongest M04 hypotheses on five new repeated-CV seeds. It compares alternative prior-treatment recency encodings, compresses ECOG state and tests transition summaries one at a time, applies a one-standard-error parsimony rule, compares fixed Coxnet/AFT rank blends, and evaluates missingness-aware fallback heads. Promotion gates require a positive mean paired gain, wins in at least 60% of repeats, no negative repeat, and at least 75% paired-bootstrap probability of beating Cox before the final architecture changes. The notebook finishes with risk separation, failure slices, block-masking stress, coefficient stability, and a machine-readable decision record for M06. It does not inspect hidden outcomes or estimate clinical-trial performance.
