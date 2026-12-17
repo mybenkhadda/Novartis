@@ -1,3 +1,4 @@
 -r requirements.txt
 lifelines>=0.30
-scikit-survival>=0.25
+scikit-learn>=1.9,<1.10
+scikit-survival>=0.28,<0.29
