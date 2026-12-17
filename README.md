@@ -48,3 +48,7 @@ scripts/smoke_eda.py                            # synthetic-schema notebook exec
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
 The GitHub Actions check runs the notebook against synthetic records, including patients with no auxiliary-table rows. Synthetic outputs are only execution checks and must never be presented as competition results.
+
+## M02 risk-update experiment
+
+Open [`notebooks/NOVARTIS_M02_RISK_UPDATE_MASTER.ipynb`](notebooks/NOVARTIS_M02_RISK_UPDATE_MASTER.ipynb) with the same competition input. It fixes baseline-only trajectories, compares elastic-net Cox with a survival forest on identical patient folds, ablates ECOG, QoL, vitals, ECG and coded counts, and checks whole-domain missingness. It does not need the M01 notebook at runtime. For local installs use `requirements-m02.txt`. Set `NOVARTIS_M02_SMOKE=1` only for a quick synthetic execution check, not research results. The full notebook does not use this setting.
