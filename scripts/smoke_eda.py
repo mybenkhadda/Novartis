@@ -52,6 +52,7 @@ data={
  'PriorRAD':pd.DataFrame({'USUBJID':ids,'RADIOSTARTDAY':-300,'RADIOLOC':rng.integers(1,7,n)}),
  'PriorSUR':pd.DataFrame({'USUBJID':ids,'SURGERYDAY':-250,'SURGERYRESIDIS':rng.choice([0,1,99],n)}),
 }
+data['PriorMED'].loc[0,'PTMEDSTARTDAY'] = np.nan  # confirmed regimen with unknown start date
 for name,frame in data.items():
     # Some patients have no rows in any longitudinal or prior-treatment table.
     frame.loc[~frame['USUBJID'].isin(ids[-8:])].to_csv(root/'train'/f'{name}.csv',index=False)
@@ -71,4 +72,6 @@ assert context['event'].sum() > 0
 assert context['X'].index.is_unique
 assert context['X'].loc[ids[-1], 'ECOG_observed'] != 1
 assert context['X'].loc[ids[-1], 'prior_med_courses'] != 1
+assert context['X'].loc[ids[0], 'prior_med_courses'] == 1
+assert pd.isna(context['X'].loc[ids[0], 'prior_med_latest_start'])
 print('PASS: all notebook code cells compiled and executed with synthetic schema; feature shape:',context['X'].shape)
