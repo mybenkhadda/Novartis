@@ -1,0 +1,16 @@
+# Competition data and patient-level derivatives must not be committed.
+data/
+train.csv
+test.csv
+sample_submission.csv
+submission.csv
+*.parquet
+*.feather
+*.pkl
+*.joblib
+outputs/
+reports/
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
