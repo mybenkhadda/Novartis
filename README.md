@@ -52,3 +52,5 @@ The GitHub Actions check runs the notebook against synthetic records, including 
 ## M02 risk-update experiment
 
 Open [`notebooks/NOVARTIS_M02_RISK_UPDATE_MASTER.ipynb`](notebooks/NOVARTIS_M02_RISK_UPDATE_MASTER.ipynb) with the same competition input. It fixes baseline-only trajectories, compares elastic-net Cox with a survival forest on identical patient folds, ablates ECOG, QoL, vitals, ECG and coded counts, and checks whole-domain missingness. It does not need the M01 notebook at runtime. For local installs use `requirements-m02.txt`. Set `NOVARTIS_M02_SMOKE=1` only for a quick synthetic execution check, not research results. The full notebook does not use this setting.
+
+For interactive Kaggle/Colab, install `lifelines` and `scikit-survival` in a setup cell if absent (`%pip install lifelines scikit-survival`); this requires internet or attached wheels. M02 is a research notebook. The final scoring notebook must run offline.
