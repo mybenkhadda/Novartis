@@ -1,0 +1,46 @@
+# Novartis — Breast Cancer Progression Prediction
+
+Research workspace for the [Kaggle competition](https://www.kaggle.com/competitions/novartis-breastcancer). We rank documented progression risk after Day 99 using only baseline and first-99-day records. The competition evaluates Harrell's C-index separately for observational and interventional patients, with equal weight. Labeled training data cover the observational registry only.
+
+## First milestone
+
+Open [`notebooks/NOVARTIS_M01_DAY99_EDA_MASTER.ipynb`](notebooks/NOVARTIS_M01_DAY99_EDA_MASTER.ipynb). It validates the Day-99 data contract, examines progression and censoring, audits recording patterns and masked codes, builds patient-level clinical/longitudinal features, draws descriptive survival curves, and compares feature families by held-out registry concordance. It is an EDA notebook; it does not create a competition submission or claim a trial score.
+
+## Run on Kaggle
+
+1. Accept the competition rules and attach the competition dataset to a notebook.
+2. Import or upload the master `.ipynb` as a Kaggle notebook and **Run All**. The notebook finds `/kaggle/input/competitions/novartis-breastcancer` or `/kaggle/input/novartis-breastcancer`. Set `NOVARTIS_DATA_DIR` before its configuration cell if Kaggle uses another location.
+3. Read the concluding questions alongside the generated tables and plots. Notebook outputs are deliberately uncommitted. The downloaded six-patient test set is synthetic; do not report its feature frequencies as trial prevalence.
+
+## Run on Colab
+
+Open the notebook from GitHub using Colab's GitHub import. Mount Drive if the competition files are stored there:
+
+```python
+from google.colab import drive
+drive.mount('/content/drive')
+import os
+os.environ['NOVARTIS_DATA_DIR'] = '/content/drive/MyDrive/Novartis/data'
+```
+
+Run that cell **before** the notebook's configuration cell. The directory must contain `train.csv` and `train/ECOG.csv` (and the other train tables). Do not publish the competition CSVs or patient-level outputs in this repository.
+
+## Repository layout
+
+```text
+notebooks/NOVARTIS_M01_DAY99_EDA_MASTER.ipynb  # standalone Kaggle / Colab notebook
+docs/DATA_CONTRACT.md                           # target, tables, leakage and shift rules
+requirements.txt                                # local notebook dependencies
+.gitignore                                      # exclude competition data and notebook outputs
+```
+
+## Research sequence
+
+| Milestone | Output |
+| --- | --- |
+| M01: outcome-led EDA | Data audit, survival plots, feature-family CV, recording-bias diagnostic. |
+| M02: validated feature factory | Fold-safe feature selection, availability stress tests, reproducible patient-level feature matrix. |
+| M03: survival comparison | Penalized Cox, shallow boosted Cox/AFT and a conservative blend on common folds. |
+| M04: transport and submission | Robustness analyses, final Kaggle code notebook, interpretation and valid `submission.csv`. |
+
+Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
