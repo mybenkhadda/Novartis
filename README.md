@@ -43,8 +43,8 @@ scripts/smoke_eda.py                            # synthetic-schema notebook exec
 | M01: outcome-led EDA | Data audit, survival plots, feature-family CV, recording-bias diagnostic. |
 | M02: validated feature factory | Fold-safe feature selection, availability stress tests, reproducible patient-level feature matrix. |
 | M03: advanced survival EDA | Censoring audit, longitudinal transitions, fold-safe signal screens, missingness, interactions, redundancy and repeated Coxnet feature panels. |
-| M04: survival comparison | Nested model selection, boosted Cox/AFT, calibrated blends and transport stress tests. |
-| M05: transport and submission | Final Kaggle code notebook, interpretation and valid `submission.csv`. |
+| M04: compact survival architecture | Hypothesis-led feature panels, Coxnet, boosted Cox/AFT, survival forest, rank blends, transport stress and failure slices. |
+| M05: transport and submission | Locked confirmation, final Kaggle code notebook, interpretation and valid `submission.csv`. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -59,3 +59,7 @@ For interactive Kaggle/Colab Python 3.13, install compatible `scikit-learn 1.9.x
 ## M03 advanced survival EDA
 
 Open [`notebooks/NOVARTIS_M03_ADVANCED_SURVIVAL_EDA_MASTER.ipynb`](notebooks/NOVARTIS_M03_ADVANCED_SURVIVAL_EDA_MASTER.ipynb). It turns M02's findings into an evidence atlas: outcome and censoring diagnostics, coverage and visit timing, robust outlier checks, ECOG transition analysis, adverse-oriented longitudinal trajectories, fold-safe univariate and missingness screens, bootstrap stability, correlation clusters, nonlinear effect shapes, prespecified ECOG interactions, repeated held-out Coxnet feature panels, and a trial-transport checklist. It uses `requirements-m02.txt` and does not create a submission.
+
+## M04 compact survival architecture
+
+Open [`notebooks/NOVARTIS_M04_COMPACT_SURVIVAL_ARCHITECTURE_MASTER.ipynb`](notebooks/NOVARTIS_M04_COMPACT_SURVIVAL_ARCHITECTURE_MASTER.ipynb). M04 converts the M03 findings into a controlled model laboratory. It compares raw and nonlinear prior-recency blocks, compact ECOG state and time-aware transition features, SYSBP, QoL, ECG and fixed interactions. It then compares Coxnet, shallow XGBoost Cox/AFT and a conservative survival forest on the selected panel, evaluates leave-one-repeat-out rank blending, plots OOF risk separation, summarizes feature stability, masks whole feature blocks, reports failure slices and prints an automatic evidence ledger. It uses only registry labels and does not claim a trial score.
