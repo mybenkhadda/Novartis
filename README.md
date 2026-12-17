@@ -42,8 +42,9 @@ scripts/smoke_eda.py                            # synthetic-schema notebook exec
 | --- | --- |
 | M01: outcome-led EDA | Data audit, survival plots, feature-family CV, recording-bias diagnostic. |
 | M02: validated feature factory | Fold-safe feature selection, availability stress tests, reproducible patient-level feature matrix. |
-| M03: survival comparison | Penalized Cox, shallow boosted Cox/AFT and a conservative blend on common folds. |
-| M04: transport and submission | Robustness analyses, final Kaggle code notebook, interpretation and valid `submission.csv`. |
+| M03: advanced survival EDA | Censoring audit, longitudinal transitions, fold-safe signal screens, missingness, interactions, redundancy and repeated Coxnet feature panels. |
+| M04: survival comparison | Nested model selection, boosted Cox/AFT, calibrated blends and transport stress tests. |
+| M05: transport and submission | Final Kaggle code notebook, interpretation and valid `submission.csv`. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -54,3 +55,7 @@ The GitHub Actions check runs the notebook against synthetic records, including 
 Open [`notebooks/NOVARTIS_M02_RISK_UPDATE_MASTER.ipynb`](notebooks/NOVARTIS_M02_RISK_UPDATE_MASTER.ipynb) with the same competition input. It fixes baseline-only trajectories, compares elastic-net Cox with a survival forest on identical patient folds, ablates ECOG, QoL, vitals, ECG and coded counts, and checks whole-domain missingness. It does not need the M01 notebook at runtime. For local installs use `requirements-m02.txt`. Set `NOVARTIS_M02_SMOKE=1` only for a quick synthetic execution check, not research results. The full notebook does not use this setting.
 
 For interactive Kaggle/Colab Python 3.13, install compatible `scikit-learn 1.9.x` and `scikit-survival 0.28.x` before running M02. If `ImportError: cannot import name 'check_rich_support'` occurs, reinstall scikit-learn in a setup cell with `%pip install --no-cache-dir --force-reinstall --no-deps 'scikit-learn>=1.9,<1.10'`, then install the survival dependencies with `%pip install --no-cache-dir --upgrade 'scikit-survival>=0.28,<0.29' 'lifelines>=0.30'`. **Restart the Kaggle/Colab session/kernel** after installation, and run M02 from its first cell. This requires internet or attached wheels. The final scoring notebook must run offline.
+
+## M03 advanced survival EDA
+
+Open [`notebooks/NOVARTIS_M03_ADVANCED_SURVIVAL_EDA_MASTER.ipynb`](notebooks/NOVARTIS_M03_ADVANCED_SURVIVAL_EDA_MASTER.ipynb). It turns M02's findings into an evidence atlas: outcome and censoring diagnostics, coverage and visit timing, robust outlier checks, ECOG transition analysis, adverse-oriented longitudinal trajectories, fold-safe univariate and missingness screens, bootstrap stability, correlation clusters, nonlinear effect shapes, prespecified ECOG interactions, repeated held-out Coxnet feature panels, and a trial-transport checklist. It uses `requirements-m02.txt` and does not create a submission.
