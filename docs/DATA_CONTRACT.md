@@ -13,7 +13,7 @@ The downloaded `test.csv` has six **synthetic schema placeholders**. Kaggle subs
 ## Ambiguities and safeguards
 
 - `PROGRESSDAY` must never enter the feature matrix. Do not treat a censored duration as an event time or derive future outcomes from it.
-- A missing `PTMEDENDDAY`, `PTMEDBRESP`, or `PTMEDREAS` can reflect masking when regimen end exceeds Day 99. Missing is not a negative response.
+- A prior-therapy row may have an unknown `PTMEDSTARTDAY`; retain the regimen and report dated coverage separately from record coverage. Missing `PTMEDENDDAY`, `PTMEDBRESP`, or `PTMEDREAS` can reflect masking when regimen end exceeds Day 99. Missing is not a negative response.
 - A blank coded SAE vector with a positive `SAECOUNT` can result from pruned rare MedDRA terms. Preserve total counts and distinguish uncoded positives from zeros.
 - Study-specific alias columns can be all zero in the registry and active in the trial; their trial effect cannot be learned from the labeled set. `QRSINTERV`/`PRINTERV` are absent in trial ECG.
 - For `HISTGRAD`, 99 means unknown; for `SURGERYRESIDIS`, 98/99 do not mean absence of residual disease.
