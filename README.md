@@ -32,6 +32,8 @@ notebooks/NOVARTIS_M01_DAY99_EDA_MASTER.ipynb  # standalone Kaggle / Colab noteb
 docs/DATA_CONTRACT.md                           # target, tables, leakage and shift rules
 requirements.txt                                # local notebook dependencies
 .gitignore                                      # exclude competition data and notebook outputs
+scripts/smoke_eda.py                            # synthetic-schema notebook execution check
+.github/workflows/eda-smoke.yml                 # run check on GitHub Actions
 ```
 
 ## Research sequence
@@ -44,3 +46,5 @@ requirements.txt                                # local notebook dependencies
 | M04: transport and submission | Robustness analyses, final Kaggle code notebook, interpretation and valid `submission.csv`. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
+
+The GitHub Actions check runs the notebook against synthetic records, including patients with no auxiliary-table rows. Synthetic outputs are only execution checks and must never be presented as competition results.
