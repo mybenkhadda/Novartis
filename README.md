@@ -29,11 +29,14 @@ Run that cell **before** the notebook's configuration cell. The directory must c
 
 ```text
 notebooks/NOVARTIS_M01_DAY99_EDA_MASTER.ipynb  # standalone Kaggle / Colab notebook
+notebooks/NOVARTIS_M06_TRANSPORT_SUBMISSION_MASTER.ipynb  # frozen fold ensemble and submissions
 docs/DATA_CONTRACT.md                           # target, tables, leakage and shift rules
 requirements.txt                                # local notebook dependencies
 .gitignore                                      # exclude competition data and notebook outputs
 scripts/smoke_eda.py                            # synthetic-schema notebook execution check
+scripts/smoke_m06.py                            # synthetic train/hidden-test submission check
 .github/workflows/eda-smoke.yml                 # run check on GitHub Actions
+.github/workflows/m06-smoke.yml                 # Python 3.11/3.13 M06 execution check
 ```
 
 ## Research sequence
@@ -45,7 +48,7 @@ scripts/smoke_eda.py                            # synthetic-schema notebook exec
 | M03: advanced survival EDA | Censoring audit, longitudinal transitions, fold-safe signal screens, missingness, interactions, redundancy and repeated Coxnet feature panels. |
 | M04: compact survival architecture | Hypothesis-led feature panels, Coxnet, boosted Cox/AFT, survival forest, rank blends, transport stress and failure slices. |
 | M05: locked confirmation | New-seed recency/ECOG confirmation, fixed Cox/AFT blends, missingness-aware fallback heads, bootstrap uncertainty and transport stress. |
-| M06: transport and submission | Freeze the M05 decision, retrain on all registry labels, apply train/test alignment checks and create a valid `submission.csv`. |
+| M06: transport and submission | Untouched confirmation, fold ensembles, hidden-domain shift audit, block-dropout stress and four validated submission files. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -68,3 +71,7 @@ Open [`notebooks/NOVARTIS_M04_COMPACT_SURVIVAL_ARCHITECTURE_MASTER.ipynb`](noteb
 ## M05 locked confirmatory ensemble
 
 Open [`notebooks/NOVARTIS_M05_LOCKED_CONFIRMATORY_ENSEMBLE_MASTER.ipynb`](notebooks/NOVARTIS_M05_LOCKED_CONFIRMATORY_ENSEMBLE_MASTER.ipynb). M05 retests the strongest M04 hypotheses on five new repeated-CV seeds. It compares alternative prior-treatment recency encodings, compresses ECOG state and tests transition summaries one at a time, applies a one-standard-error parsimony rule, compares fixed Coxnet/AFT rank blends, and evaluates missingness-aware fallback heads. Promotion gates require a positive mean paired gain, wins in at least 60% of repeats, no negative repeat, and at least 75% paired-bootstrap probability of beating Cox before the final architecture changes. The notebook finishes with risk separation, failure slices, block-masking stress, coefficient stability, and a machine-readable decision record for M06. It does not inspect hidden outcomes or estimate clinical-trial performance.
+
+## M06 transport-aware submission
+
+Open [`notebooks/NOVARTIS_M06_TRANSPORT_SUBMISSION_MASTER.ipynb`](notebooks/NOVARTIS_M06_TRANSPORT_SUBMISSION_MASTER.ipynb). M06 freezes M05's 74-feature 75% Coxnet / 25% XGBoost-AFT rank blend and confirms it on three previously unused repeated-CV seeds. It builds patient features independently for train and test, excludes unlearnable trial aliases and trial-structural ECG fields, audits coverage/PSI/KS/range shift by `STUDYTYPE`, and averages fold-specific test percentile ranks within each study stratum. It also evaluates a simpler `ECOG_ever_worsen` transport model and a prespecified training-time prior/ECOG block-dropout diagnostic. The notebook writes and rereads `submission.csv`, Cox-only, transport, and experimental-dropout alternatives plus a JSON manifest and CSV diagnostics. The six downloaded test patients trigger a placeholder guard and are never treated as population evidence.
