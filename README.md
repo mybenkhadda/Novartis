@@ -30,13 +30,16 @@ Run that cell **before** the notebook's configuration cell. The directory must c
 ```text
 notebooks/NOVARTIS_M01_DAY99_EDA_MASTER.ipynb  # standalone Kaggle / Colab notebook
 notebooks/NOVARTIS_M06_TRANSPORT_SUBMISSION_MASTER.ipynb  # frozen fold ensemble and submissions
+notebooks/NOVARTIS_M07_EVIDENCE_GUIDED_RANKING_MASTER.ipynb  # evidence-guided Cox/CatBoost/pairwise master
 docs/DATA_CONTRACT.md                           # target, tables, leakage and shift rules
 requirements.txt                                # local notebook dependencies
 .gitignore                                      # exclude competition data and notebook outputs
 scripts/smoke_eda.py                            # synthetic-schema notebook execution check
 scripts/smoke_m06.py                            # synthetic train/hidden-test submission check
+scripts/smoke_m07.py                            # synthetic M07 model/residual/submission check
 .github/workflows/eda-smoke.yml                 # run check on GitHub Actions
 .github/workflows/m06-smoke.yml                 # Python 3.11/3.13 M06 execution check
+.github/workflows/m07-smoke.yml                 # Python 3.11/3.13 M07 execution check
 ```
 
 ## Research sequence
@@ -49,6 +52,7 @@ scripts/smoke_m06.py                            # synthetic train/hidden-test su
 | M04: compact survival architecture | Hypothesis-led feature panels, Coxnet, boosted Cox/AFT, survival forest, rank blends, transport stress and failure slices. |
 | M05: locked confirmation | New-seed recency/ECOG confirmation, fixed Cox/AFT blends, missingness-aware fallback heads, bootstrap uncertainty and transport stress. |
 | M06: transport and submission | Untouched confirmation, fold ensembles, hidden-domain shift audit, block-dropout stress and four validated submission files. |
+| M07: evidence-guided ranking | Full clinical feature store, Cox/CatBoost/PairLogit tournament, survival residuals, feature stability, transport-safe views and controlled submissions. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -75,3 +79,7 @@ Open [`notebooks/NOVARTIS_M05_LOCKED_CONFIRMATORY_ENSEMBLE_MASTER.ipynb`](notebo
 ## M06 transport-aware submission
 
 Open [`notebooks/NOVARTIS_M06_TRANSPORT_SUBMISSION_MASTER.ipynb`](notebooks/NOVARTIS_M06_TRANSPORT_SUBMISSION_MASTER.ipynb). M06 freezes M05's 74-feature 75% Coxnet / 25% XGBoost-AFT rank blend and confirms it on three previously unused repeated-CV seeds. It builds patient features independently for train and test, excludes unlearnable trial aliases and trial-structural ECG fields, audits coverage/PSI/KS/range shift by `STUDYTYPE`, and averages fold-specific test percentile ranks within each study stratum. It also evaluates a simpler `ECOG_ever_worsen` transport model and a prespecified training-time prior/ECOG block-dropout diagnostic. The notebook writes and rereads `submission.csv`, Cox-only, transport, and experimental-dropout alternatives plus a JSON manifest and CSV diagnostics. The six downloaded test patients trigger a placeholder guard and are never treated as population evidence.
+
+## M07 evidence-guided ranking master
+
+Open [`notebooks/NOVARTIS_M07_EVIDENCE_GUIDED_RANKING_MASTER.ipynb`](notebooks/NOVARTIS_M07_EVIDENCE_GUIDED_RANKING_MASTER.ipynb). M07 expands the feature representation without inventing meanings for masked codes: disease burden, prior-treatment tempo, persistent ECOG/QoL decline, weight and vital trajectories, masked-family composition and structural missingness. It compares elastic-net Cox, shallow CatBoost Cox and exact permissible-pair CatBoost on repeated folds, selects rank-blend weights leave-one-repeat-out, and separates the full registry view from a common-support trial-safe view. Its residual analysis reports per-patient discordant-pair burden, model disagreement, failure slices and feature-stability evidence. It writes controlled A/B/C submissions plus a full evidence manifest. Use `requirements-m07.txt`; set `NOVARTIS_M07_FAST=1` for a development run or leave it unset for the full experiment.
