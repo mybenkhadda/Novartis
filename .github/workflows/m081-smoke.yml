@@ -1,0 +1,27 @@
+name: M08.1 smoke
+
+on:
+  push:
+    paths:
+      - "build_m081.py"
+      - "Novartis M08.1.ipynb"
+      - "notebooks/NOVARTIS_M081_DOMAIN_AWARE_RESIDUAL_SURVIVAL_MASTER.ipynb"
+      - "scripts/smoke_m081.py"
+      - "requirements-m081.txt"
+      - ".github/workflows/m081-smoke.yml"
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements-m081.txt
+      - run: python build_m081.py
+      - run: python scripts/smoke_m081.py
