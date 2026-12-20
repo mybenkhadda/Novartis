@@ -1,0 +1,28 @@
+name: M09 neural smoke
+
+on:
+  push:
+    paths:
+      - "build_m09.py"
+      - "Novartis M09.ipynb"
+      - "notebooks/NOVARTIS_M09_NEURAL_RESIDUAL_SURVIVAL_MASTER.ipynb"
+      - "scripts/smoke_m09.py"
+      - "requirements-m09.txt"
+      - ".github/workflows/m09-smoke.yml"
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements-m081.txt
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+      - run: python build_m09.py
+      - run: python scripts/smoke_m09.py
