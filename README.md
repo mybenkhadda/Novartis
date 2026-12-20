@@ -35,6 +35,7 @@ notebooks/NOVARTIS_M08_COMPACT_MULTIVIEW_SURVIVAL_MASTER.ipynb  # compact gated 
 notebooks/NOVARTIS_M09_NEURAL_RESIDUAL_SURVIVAL_MASTER.ipynb  # locked neural residual falsification study
 notebooks/NOVARTIS_M10_SIGNAL_DYNAMICS_SURVIVAL_MASTER.ipynb  # irregular signal dynamics and route calibration
 notebooks/NOVARTIS_M101_SIGNAL_ATTRIBUTION_ROUTE_MASTER.ipynb  # signal attribution, eligibility and no-prior extension
+notebooks/NOVARTIS_M11_DOMAIN_ROBUST_RANK_ENSEMBLE_MASTER.ipynb  # robust rank ensemble and hidden-trial adaptation
 docs/DATA_CONTRACT.md                           # target, tables, leakage and shift rules
 requirements.txt                                # local notebook dependencies
 .gitignore                                      # exclude competition data and notebook outputs
@@ -44,12 +45,14 @@ scripts/smoke_m07.py                            # synthetic M07 model/residual/s
 scripts/smoke_m08.py                            # staged M08 reference/panel/model/submission check
 scripts/smoke_m10.py                           # signal dynamics/landmark/locked-submission check
 scripts/smoke_m101.py                          # attribution/gating/no-prior/trial-stress check
+scripts/smoke_m11.py                           # rank ensemble/reliability/domain-shift check
 .github/workflows/eda-smoke.yml                 # run check on GitHub Actions
 .github/workflows/m06-smoke.yml                 # Python 3.11/3.13 M06 execution check
 .github/workflows/m07-smoke.yml                 # Python 3.11/3.13 M07 execution check
 .github/workflows/m08-smoke.yml                 # Python 3.11/3.13 M08 execution check
 .github/workflows/m10-smoke.yml                # Python 3.11/3.13 M10 execution check
 .github/workflows/m101-smoke.yml               # Python 3.11/3.13 M10.1 execution check
+.github/workflows/m11-smoke.yml                # Python 3.11/3.13 M11 execution check
 ```
 
 ## Research sequence
@@ -67,6 +70,7 @@ scripts/smoke_m101.py                          # attribution/gating/no-prior/tri
 | M09: neural residual falsification | Small DeepSurv, rank, temporal and denoising challengers with a locked rejection gate and conservative fallback. |
 | M10: clinical signal dynamics | Day 0/30/60/99 information accumulation, irregular signal descriptors, route-centred corrections, constrained classical ensemble and new locked seeds. |
 | M10.1: signal attribution and route extension | Compact physiology versus monitoring controls, eligibility gates, no-prior corrections, trial stress and new locked promotion seeds. |
+| M11: domain-robust rank ensemble | Diverse survival objectives, development-only rank blending, continuous reliability, stress slices and conservative hidden-trial covariate adaptation. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -113,3 +117,7 @@ Open [`notebooks/NOVARTIS_M10_SIGNAL_DYNAMICS_SURVIVAL_MASTER.ipynb`](notebooks/
 ## M10.1 signal attribution and route extension
 
 Open [`notebooks/NOVARTIS_M101_SIGNAL_ATTRIBUTION_ROUTE_MASTER.ipynb`](notebooks/NOVARTIS_M101_SIGNAL_ATTRIBUTION_ROUTE_MASTER.ipynb). M10.1 freezes M10's 0.025 residual correction and uses entirely new seed banks to determine whether its small gain came from early physiology, change points or monitoring intensity. Compact Cox views replace the broad signal tournament; prespecified `any5`, `multi3` and concordant-deterioration gates control eligibility. Complete-only, no-prior-only and combined-route corrections are centred on eligible outer-training patients. Locked promotion additionally requires positive route slices and permissible-pair gain. A compact invariant trial head receives normal and masked-signal stress tests but is never auto-promoted without trial labels. Use `requirements-m101.txt`; set `NOVARTIS_M101_FAST=1` for a development run or `NOVARTIS_M101_SMOKE=1` only for the synthetic execution check.
+
+## M11 domain-robust survival rank ensemble
+
+Open [`notebooks/NOVARTIS_M11_DOMAIN_ROBUST_RANK_ENSEMBLE_MASTER.ipynb`](notebooks/NOVARTIS_M11_DOMAIN_ROBUST_RANK_ENSEMBLE_MASTER.ipynb). M11 freezes M06/M08.1/M10/M10.1 and fits clinical-core Cox, rich Cox/AFT/CatBoost and permissible-pair rank sources on new seed banks. A coarse development-only simplex search advances a small number of global and continuous-reliability blends into independent selection and locked confirmation. Promotion requires material seed/fold gain, stress-slice safety, positive pair gain and bootstrap support. On hidden rerun only, an invariant-feature domain classifier estimates clipped registry-to-trial density ratios for experimental 15%/30% trial blends; trial adaptation never auto-promotes. Use `requirements-m11.txt`; set `NOVARTIS_M11_FAST=1` for development or `NOVARTIS_M11_SMOKE=1` only for the synthetic execution check.
