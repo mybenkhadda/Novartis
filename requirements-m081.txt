@@ -1,0 +1,4 @@
+-r requirements-m08.txt
+lifelines>=0.30
+scipy>=1.11
+seaborn>=0.13
