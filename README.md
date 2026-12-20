@@ -36,6 +36,7 @@ notebooks/NOVARTIS_M09_NEURAL_RESIDUAL_SURVIVAL_MASTER.ipynb  # locked neural re
 notebooks/NOVARTIS_M10_SIGNAL_DYNAMICS_SURVIVAL_MASTER.ipynb  # irregular signal dynamics and route calibration
 notebooks/NOVARTIS_M101_SIGNAL_ATTRIBUTION_ROUTE_MASTER.ipynb  # signal attribution, eligibility and no-prior extension
 notebooks/NOVARTIS_M11_DOMAIN_ROBUST_RANK_ENSEMBLE_MASTER.ipynb  # robust rank ensemble and hidden-trial adaptation
+notebooks/NOVARTIS_M12_TRIAL_TRANSPORT_SUBMISSION_MASTER.ipynb  # pseudo-trial transport validation and paired submissions
 docs/DATA_CONTRACT.md                           # target, tables, leakage and shift rules
 requirements.txt                                # local notebook dependencies
 .gitignore                                      # exclude competition data and notebook outputs
@@ -46,6 +47,7 @@ scripts/smoke_m08.py                            # staged M08 reference/panel/mod
 scripts/smoke_m10.py                           # signal dynamics/landmark/locked-submission check
 scripts/smoke_m101.py                          # attribution/gating/no-prior/trial-stress check
 scripts/smoke_m11.py                           # rank ensemble/reliability/domain-shift check
+scripts/smoke_m12.py                           # pseudo-domain weighting/overlap/submission check
 .github/workflows/eda-smoke.yml                 # run check on GitHub Actions
 .github/workflows/m06-smoke.yml                 # Python 3.11/3.13 M06 execution check
 .github/workflows/m07-smoke.yml                 # Python 3.11/3.13 M07 execution check
@@ -53,6 +55,7 @@ scripts/smoke_m11.py                           # rank ensemble/reliability/domai
 .github/workflows/m10-smoke.yml                # Python 3.11/3.13 M10 execution check
 .github/workflows/m101-smoke.yml               # Python 3.11/3.13 M10.1 execution check
 .github/workflows/m11-smoke.yml                # Python 3.11/3.13 M11 execution check
+.github/workflows/m12-smoke.yml                # Python 3.11/3.13 M12 execution check
 ```
 
 ## Research sequence
@@ -71,6 +74,7 @@ scripts/smoke_m11.py                           # rank ensemble/reliability/domai
 | M10: clinical signal dynamics | Day 0/30/60/99 information accumulation, irregular signal descriptors, route-centred corrections, constrained classical ensemble and new locked seeds. |
 | M10.1: signal attribution and route extension | Compact physiology versus monitoring controls, eligibility gates, no-prior corrections, trial stress and new locked promotion seeds. |
 | M11: domain-robust rank ensemble | Diverse survival objectives, development-only rank blending, continuous reliability, stress slices and conservative hidden-trial covariate adaptation. |
+| M12: trial transport decision | Corrected density ratios, labeled pseudo-trial validation, balance/overlap gates and paired registry/trial submissions. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -121,3 +125,7 @@ Open [`notebooks/NOVARTIS_M101_SIGNAL_ATTRIBUTION_ROUTE_MASTER.ipynb`](notebooks
 ## M11 domain-robust survival rank ensemble
 
 Open [`notebooks/NOVARTIS_M11_DOMAIN_ROBUST_RANK_ENSEMBLE_MASTER.ipynb`](notebooks/NOVARTIS_M11_DOMAIN_ROBUST_RANK_ENSEMBLE_MASTER.ipynb). M11 freezes M06/M08.1/M10/M10.1 and fits clinical-core Cox, rich Cox/AFT/CatBoost and permissible-pair rank sources on new seed banks. A coarse development-only simplex search advances a small number of global and continuous-reliability blends into independent selection and locked confirmation. Promotion requires material seed/fold gain, stress-slice safety, positive pair gain and bootstrap support. On hidden rerun only, an invariant-feature domain classifier estimates clipped registry-to-trial density ratios for experimental 15%/30% trial blends; trial adaptation never auto-promotes. Use `requirements-m11.txt`; set `NOVARTIS_M11_FAST=1` for development or `NOVARTIS_M11_SMOKE=1` only for the synthetic execution check.
+
+## M12 trial transport and submission decision
+
+Open [`notebooks/NOVARTIS_M12_TRIAL_TRANSPORT_SUBMISSION_MASTER.ipynb`](notebooks/NOVARTIS_M12_TRIAL_TRANSPORT_SUBMISSION_MASTER.ipynb). M12 freezes M08.1 and M11's 90/10 AFT registry challenger, then validates target-aware survival weighting on outcome-free pseudo-trial definitions whose outcomes are opened only for evaluation. Balanced domain odds are normalized, clipped and renormalized once; effective sample size and before/after standardized mean differences guard overlap. Penalized Cox, shallow CatBoost Cox and their equal blend compete only as adaptation recipes. Hidden trial covariates can activate a conservative 15% adapted head only after pseudo-domain and overlap gates pass. Five paired submissions isolate registry-only and trial-only changes. Use `requirements-m12.txt`; set `NOVARTIS_M12_FAST=1` for development or `NOVARTIS_M12_SMOKE=1` only for the synthetic execution check.
