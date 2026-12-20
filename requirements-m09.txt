@@ -1,0 +1,2 @@
+-r requirements-m081.txt
+torch>=2.2
