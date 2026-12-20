@@ -31,15 +31,18 @@ Run that cell **before** the notebook's configuration cell. The directory must c
 notebooks/NOVARTIS_M01_DAY99_EDA_MASTER.ipynb  # standalone Kaggle / Colab notebook
 notebooks/NOVARTIS_M06_TRANSPORT_SUBMISSION_MASTER.ipynb  # frozen fold ensemble and submissions
 notebooks/NOVARTIS_M07_EVIDENCE_GUIDED_RANKING_MASTER.ipynb  # evidence-guided Cox/CatBoost/pairwise master
+notebooks/NOVARTIS_M08_COMPACT_MULTIVIEW_SURVIVAL_MASTER.ipynb  # compact gated restart with M06 reference
 docs/DATA_CONTRACT.md                           # target, tables, leakage and shift rules
 requirements.txt                                # local notebook dependencies
 .gitignore                                      # exclude competition data and notebook outputs
 scripts/smoke_eda.py                            # synthetic-schema notebook execution check
 scripts/smoke_m06.py                            # synthetic train/hidden-test submission check
 scripts/smoke_m07.py                            # synthetic M07 model/residual/submission check
+scripts/smoke_m08.py                            # staged M08 reference/panel/model/submission check
 .github/workflows/eda-smoke.yml                 # run check on GitHub Actions
 .github/workflows/m06-smoke.yml                 # Python 3.11/3.13 M06 execution check
 .github/workflows/m07-smoke.yml                 # Python 3.11/3.13 M07 execution check
+.github/workflows/m08-smoke.yml                 # Python 3.11/3.13 M08 execution check
 ```
 
 ## Research sequence
@@ -53,6 +56,7 @@ scripts/smoke_m07.py                            # synthetic M07 model/residual/s
 | M05: locked confirmation | New-seed recency/ECOG confirmation, fixed Cox/AFT blends, missingness-aware fallback heads, bootstrap uncertainty and transport stress. |
 | M06: transport and submission | Untouched confirmation, fold ensembles, hidden-domain shift audit, block-dropout stress and four validated submission files. |
 | M07: evidence-guided ranking | Full clinical feature store, Cox/CatBoost/PairLogit tournament, survival residuals, feature stability, transport-safe views and controlled submissions. |
+| M08: compact multi-view restart | Exact M06 reference, gated compact panels, native categorical CatBoost Cox, untouched confirmation, resumable checkpoints and safe fallback submissions. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -83,3 +87,7 @@ Open [`notebooks/NOVARTIS_M06_TRANSPORT_SUBMISSION_MASTER.ipynb`](notebooks/NOVA
 ## M07 evidence-guided ranking master
 
 Open [`notebooks/NOVARTIS_M07_EVIDENCE_GUIDED_RANKING_MASTER.ipynb`](notebooks/NOVARTIS_M07_EVIDENCE_GUIDED_RANKING_MASTER.ipynb). M07 expands the feature representation without inventing meanings for masked codes: disease burden, prior-treatment tempo, persistent ECOG/QoL decline, weight and vital trajectories, masked-family composition and structural missingness. It compares elastic-net Cox, shallow CatBoost Cox and exact permissible-pair CatBoost on repeated folds, selects rank-blend weights leave-one-repeat-out, and separates the full registry view from a common-support trial-safe view. Its residual analysis reports per-patient discordant-pair burden, model disagreement, failure slices and feature-stability evidence. It writes controlled A/B/C submissions plus a full evidence manifest. Use `requirements-m07.txt`; set `NOVARTIS_M07_FAST=1` for a development run or leave it unset for the full experiment.
+
+## M08 compact multi-view survival master
+
+Open [`notebooks/NOVARTIS_M08_COMPACT_MULTIVIEW_SURVIVAL_MASTER.ipynb`](notebooks/NOVARTIS_M08_COMPACT_MULTIVIEW_SURVIVAL_MASTER.ipynb). M08 is the gated restart prompted by M07's finding that prior-treatment tempo helped while broad trajectories hurt. It reconstructs the exact 74-feature M06 reference, screens baseline/tempo/ECOG and QoL/vital/coded additions only on development seeds, locks a compact panel, tunes Cox and native-categorical CatBoost Cox, optionally retests equal versus balanced PairLogit, and then opens untouched confirmation seeds. A bootstrap and paired-fold gate automatically retains M06 when the new ensemble is weaker. Every expensive stage is checkpointed, and the notebook finishes with feature stability, discordant-pair residuals, dynamic discrimination, transport diagnostics and controlled A/B/C submissions. Use `requirements-m08.txt`; set `NOVARTIS_M08_FAST=1` for a quick development pass.
