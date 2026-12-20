@@ -34,6 +34,7 @@ notebooks/NOVARTIS_M07_EVIDENCE_GUIDED_RANKING_MASTER.ipynb  # evidence-guided C
 notebooks/NOVARTIS_M08_COMPACT_MULTIVIEW_SURVIVAL_MASTER.ipynb  # compact gated restart with M06 reference
 notebooks/NOVARTIS_M09_NEURAL_RESIDUAL_SURVIVAL_MASTER.ipynb  # locked neural residual falsification study
 notebooks/NOVARTIS_M10_SIGNAL_DYNAMICS_SURVIVAL_MASTER.ipynb  # irregular signal dynamics and route calibration
+notebooks/NOVARTIS_M101_SIGNAL_ATTRIBUTION_ROUTE_MASTER.ipynb  # signal attribution, eligibility and no-prior extension
 docs/DATA_CONTRACT.md                           # target, tables, leakage and shift rules
 requirements.txt                                # local notebook dependencies
 .gitignore                                      # exclude competition data and notebook outputs
@@ -42,11 +43,13 @@ scripts/smoke_m06.py                            # synthetic train/hidden-test su
 scripts/smoke_m07.py                            # synthetic M07 model/residual/submission check
 scripts/smoke_m08.py                            # staged M08 reference/panel/model/submission check
 scripts/smoke_m10.py                           # signal dynamics/landmark/locked-submission check
+scripts/smoke_m101.py                          # attribution/gating/no-prior/trial-stress check
 .github/workflows/eda-smoke.yml                 # run check on GitHub Actions
 .github/workflows/m06-smoke.yml                 # Python 3.11/3.13 M06 execution check
 .github/workflows/m07-smoke.yml                 # Python 3.11/3.13 M07 execution check
 .github/workflows/m08-smoke.yml                 # Python 3.11/3.13 M08 execution check
 .github/workflows/m10-smoke.yml                # Python 3.11/3.13 M10 execution check
+.github/workflows/m101-smoke.yml               # Python 3.11/3.13 M10.1 execution check
 ```
 
 ## Research sequence
@@ -63,6 +66,7 @@ scripts/smoke_m10.py                           # signal dynamics/landmark/locked
 | M08: compact multi-view restart | Exact M06 reference, gated compact panels, native categorical CatBoost Cox, untouched confirmation, resumable checkpoints and safe fallback submissions. |
 | M09: neural residual falsification | Small DeepSurv, rank, temporal and denoising challengers with a locked rejection gate and conservative fallback. |
 | M10: clinical signal dynamics | Day 0/30/60/99 information accumulation, irregular signal descriptors, route-centred corrections, constrained classical ensemble and new locked seeds. |
+| M10.1: signal attribution and route extension | Compact physiology versus monitoring controls, eligibility gates, no-prior corrections, trial stress and new locked promotion seeds. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -105,3 +109,7 @@ Open [`notebooks/NOVARTIS_M09_NEURAL_RESIDUAL_SURVIVAL_MASTER.ipynb`](notebooks/
 ## M10 clinical signal dynamics master
 
 Open [`notebooks/NOVARTIS_M10_SIGNAL_DYNAMICS_SURVIVAL_MASTER.ipynb`](notebooks/NOVARTIS_M10_SIGNAL_DYNAMICS_SURVIVAL_MASTER.ipynb). M10 integrates clinically constrained processing of irregular ECOG, QoL, vital-sign and ECG records with the M08.1 architecture. It extracts real-observation levels, recency, Theil–Sen trends, AUC, volatility, exponentially weighted states, transitions and conditional change points without daily interpolation. Day 0/30/60/99 landmark models quantify information accumulation. Classical Cox/AFT/CatBoost challengers become route-centred, robustly clipped residual corrections; a constrained ensemble, cross-route permissible-pair audit, new locked seeds and bootstrap gate decide whether M10 replaces M08.1. Use `requirements-m10.txt`; set `NOVARTIS_M10_FAST=1` for development or `NOVARTIS_M10_SMOKE=1` only for an execution check.
+
+## M10.1 signal attribution and route extension
+
+Open [`notebooks/NOVARTIS_M101_SIGNAL_ATTRIBUTION_ROUTE_MASTER.ipynb`](notebooks/NOVARTIS_M101_SIGNAL_ATTRIBUTION_ROUTE_MASTER.ipynb). M10.1 freezes M10's 0.025 residual correction and uses entirely new seed banks to determine whether its small gain came from early physiology, change points or monitoring intensity. Compact Cox views replace the broad signal tournament; prespecified `any5`, `multi3` and concordant-deterioration gates control eligibility. Complete-only, no-prior-only and combined-route corrections are centred on eligible outer-training patients. Locked promotion additionally requires positive route slices and permissible-pair gain. A compact invariant trial head receives normal and masked-signal stress tests but is never auto-promoted without trial labels. Use `requirements-m101.txt`; set `NOVARTIS_M101_FAST=1` for a development run or `NOVARTIS_M101_SMOKE=1` only for the synthetic execution check.
