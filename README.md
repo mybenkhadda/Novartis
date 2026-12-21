@@ -38,6 +38,7 @@ notebooks/NOVARTIS_M101_SIGNAL_ATTRIBUTION_ROUTE_MASTER.ipynb  # signal attribut
 notebooks/NOVARTIS_M11_DOMAIN_ROBUST_RANK_ENSEMBLE_MASTER.ipynb  # robust rank ensemble and hidden-trial adaptation
 notebooks/NOVARTIS_M12_TRIAL_TRANSPORT_SUBMISSION_MASTER.ipynb  # pseudo-trial transport validation and paired submissions
 notebooks/NOVARTIS_M13_NESTED_OOF_SURVIVAL_ENSEMBLE_MASTER.ipynb # nested diverse survival library and sparse rank ensemble
+notebooks/NOVARTIS_M131_LOCALIZED_DUAL_STRATUM_MASTER.ipynb       # sparse registry rescue and independent trial policy
 docs/DATA_CONTRACT.md                           # target, tables, leakage and shift rules
 requirements.txt                                # local notebook dependencies
 .gitignore                                      # exclude competition data and notebook outputs
@@ -50,6 +51,7 @@ scripts/smoke_m101.py                          # attribution/gating/no-prior/tri
 scripts/smoke_m11.py                           # rank ensemble/reliability/domain-shift check
 scripts/smoke_m12.py                           # pseudo-domain weighting/overlap/submission check
 scripts/smoke_m13.py                           # nested ensemble/transport/submission check
+scripts/smoke_m131.py                          # localized registry/trial decision check
 .github/workflows/eda-smoke.yml                 # run check on GitHub Actions
 .github/workflows/m06-smoke.yml                 # Python 3.11/3.13 M06 execution check
 .github/workflows/m07-smoke.yml                 # Python 3.11/3.13 M07 execution check
@@ -59,6 +61,7 @@ scripts/smoke_m13.py                           # nested ensemble/transport/submi
 .github/workflows/m11-smoke.yml                # Python 3.11/3.13 M11 execution check
 .github/workflows/m12-smoke.yml                # Python 3.11/3.13 M12 execution check
 .github/workflows/m13-smoke.yml                # Python 3.11/3.13 M13 execution check
+.github/workflows/m131-smoke.yml               # Python 3.11/3.13 M13.1 execution check
 ```
 
 ## Research sequence
@@ -79,6 +82,7 @@ scripts/smoke_m13.py                           # nested ensemble/transport/submi
 | M11: domain-robust rank ensemble | Diverse survival objectives, development-only rank blending, continuous reliability, stress slices and conservative hidden-trial covariate adaptation. |
 | M12: trial transport decision | Corrected density ratios, labeled pseudo-trial validation, balance/overlap gates and paired registry/trial submissions. |
 | M13: nested survival ensemble | Diverse OOF model library, pair-error rescue, leave-one-seed-out sparse blending and corrected direct trial validation. |
+| M13.1: localized dual stratum | Three-stage sparse-route rescue, paired trial policy validation and independent stratum promotion. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -137,3 +141,7 @@ Open [`notebooks/NOVARTIS_M12_TRIAL_TRANSPORT_SUBMISSION_MASTER.ipynb`](notebook
 ## M13 nested OOF survival ensemble
 
 Open [`notebooks/NOVARTIS_M13_NESTED_OOF_SURVIVAL_ENSEMBLE_MASTER.ipynb`](notebooks/NOVARTIS_M13_NESTED_OOF_SURVIVAL_ENSEMBLE_MASTER.ipynb). M13 rebuilds M06 and M08.1 on a locked seed bank and adds controlled Coxnet, AFT, CatBoost Cox, gradient-boosted survival, extra survival trees, XGBoost Cox and permissible-pair candidates. OOF rank correlation and comparable-pair rescue remove redundant models before a maximum-three-model recipe is chosen without each held-out seed. Promotion requires seed, fold, route and patient-bootstrap evidence. The secondary transport branch uses truly bounded mean-one weights, identical CatBoost seeds and direct M06-plus-transport candidate deltas; KMeans partitions no longer vote. Four paired submissions isolate registry, trial and conservative-blend decisions. Use `requirements-m13.txt`; set `NOVARTIS_M13_FAST=1` for development or `NOVARTIS_M13_SMOKE=1` only for the synthetic execution check.
+
+## M13.1 localized dual-stratum decision engine
+
+Open [`notebooks/NOVARTIS_M131_LOCALIZED_DUAL_STRATUM_MASTER.ipynb`](notebooks/NOVARTIS_M131_LOCALIZED_DUAL_STRATUM_MASTER.ipynb). M13.1 freezes M08.1 and tests raw/outer-training-centered 10%, 20% and 30% Extra Survival Trees corrections only on sparse registry patients across separate development, selection and locked seed banks. The trial branch compares control, unweighted, weighted and shift-aware 10% CatBoost policies with identical seeds, bounded density ratios, outcome-free domains and automatic stress demotion. Registry and trial gates compose independently, fixing M13's inability to promote a trial-only improvement. Five submissions isolate every decision. Use `requirements-m131.txt`; only FULL mode may promote; `NOVARTIS_M131_FAST=1` and `NOVARTIS_M131_SMOKE=1` are diagnostic.
