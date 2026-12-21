@@ -37,6 +37,7 @@ notebooks/NOVARTIS_M10_SIGNAL_DYNAMICS_SURVIVAL_MASTER.ipynb  # irregular signal
 notebooks/NOVARTIS_M101_SIGNAL_ATTRIBUTION_ROUTE_MASTER.ipynb  # signal attribution, eligibility and no-prior extension
 notebooks/NOVARTIS_M11_DOMAIN_ROBUST_RANK_ENSEMBLE_MASTER.ipynb  # robust rank ensemble and hidden-trial adaptation
 notebooks/NOVARTIS_M12_TRIAL_TRANSPORT_SUBMISSION_MASTER.ipynb  # pseudo-trial transport validation and paired submissions
+notebooks/NOVARTIS_M13_NESTED_OOF_SURVIVAL_ENSEMBLE_MASTER.ipynb # nested diverse survival library and sparse rank ensemble
 docs/DATA_CONTRACT.md                           # target, tables, leakage and shift rules
 requirements.txt                                # local notebook dependencies
 .gitignore                                      # exclude competition data and notebook outputs
@@ -48,6 +49,7 @@ scripts/smoke_m10.py                           # signal dynamics/landmark/locked
 scripts/smoke_m101.py                          # attribution/gating/no-prior/trial-stress check
 scripts/smoke_m11.py                           # rank ensemble/reliability/domain-shift check
 scripts/smoke_m12.py                           # pseudo-domain weighting/overlap/submission check
+scripts/smoke_m13.py                           # nested ensemble/transport/submission check
 .github/workflows/eda-smoke.yml                 # run check on GitHub Actions
 .github/workflows/m06-smoke.yml                 # Python 3.11/3.13 M06 execution check
 .github/workflows/m07-smoke.yml                 # Python 3.11/3.13 M07 execution check
@@ -56,6 +58,7 @@ scripts/smoke_m12.py                           # pseudo-domain weighting/overlap
 .github/workflows/m101-smoke.yml               # Python 3.11/3.13 M10.1 execution check
 .github/workflows/m11-smoke.yml                # Python 3.11/3.13 M11 execution check
 .github/workflows/m12-smoke.yml                # Python 3.11/3.13 M12 execution check
+.github/workflows/m13-smoke.yml                # Python 3.11/3.13 M13 execution check
 ```
 
 ## Research sequence
@@ -75,6 +78,7 @@ scripts/smoke_m12.py                           # pseudo-domain weighting/overlap
 | M10.1: signal attribution and route extension | Compact physiology versus monitoring controls, eligibility gates, no-prior corrections, trial stress and new locked promotion seeds. |
 | M11: domain-robust rank ensemble | Diverse survival objectives, development-only rank blending, continuous reliability, stress slices and conservative hidden-trial covariate adaptation. |
 | M12: trial transport decision | Corrected density ratios, labeled pseudo-trial validation, balance/overlap gates and paired registry/trial submissions. |
+| M13: nested survival ensemble | Diverse OOF model library, pair-error rescue, leave-one-seed-out sparse blending and corrected direct trial validation. |
 
 Models and feature explanations here are predictive associations. No trial outcome labels are available for local validation, and no treatment-effect claims follow from these analyses.
 
@@ -129,3 +133,7 @@ Open [`notebooks/NOVARTIS_M11_DOMAIN_ROBUST_RANK_ENSEMBLE_MASTER.ipynb`](noteboo
 ## M12 trial transport and submission decision
 
 Open [`notebooks/NOVARTIS_M12_TRIAL_TRANSPORT_SUBMISSION_MASTER.ipynb`](notebooks/NOVARTIS_M12_TRIAL_TRANSPORT_SUBMISSION_MASTER.ipynb). M12 freezes M08.1 and M11's 90/10 AFT registry challenger, then validates target-aware survival weighting on outcome-free pseudo-trial definitions whose outcomes are opened only for evaluation. Balanced domain odds are normalized, clipped and renormalized once; effective sample size and before/after standardized mean differences guard overlap. Penalized Cox, shallow CatBoost Cox and their equal blend compete only as adaptation recipes. Hidden trial covariates can activate a conservative 15% adapted head only after pseudo-domain and overlap gates pass. Five paired submissions isolate registry-only and trial-only changes. Use `requirements-m12.txt`; set `NOVARTIS_M12_FAST=1` for development or `NOVARTIS_M12_SMOKE=1` only for the synthetic execution check.
+
+## M13 nested OOF survival ensemble
+
+Open [`notebooks/NOVARTIS_M13_NESTED_OOF_SURVIVAL_ENSEMBLE_MASTER.ipynb`](notebooks/NOVARTIS_M13_NESTED_OOF_SURVIVAL_ENSEMBLE_MASTER.ipynb). M13 rebuilds M06 and M08.1 on a locked seed bank and adds controlled Coxnet, AFT, CatBoost Cox, gradient-boosted survival, extra survival trees, XGBoost Cox and permissible-pair candidates. OOF rank correlation and comparable-pair rescue remove redundant models before a maximum-three-model recipe is chosen without each held-out seed. Promotion requires seed, fold, route and patient-bootstrap evidence. The secondary transport branch uses truly bounded mean-one weights, identical CatBoost seeds and direct M06-plus-transport candidate deltas; KMeans partitions no longer vote. Four paired submissions isolate registry, trial and conservative-blend decisions. Use `requirements-m13.txt`; set `NOVARTIS_M13_FAST=1` for development or `NOVARTIS_M13_SMOKE=1` only for the synthetic execution check.
